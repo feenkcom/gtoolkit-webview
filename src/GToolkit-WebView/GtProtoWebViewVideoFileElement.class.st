@@ -9,7 +9,7 @@ Class {
 
 { #category : #'as yet unclassified' }
 GtProtoWebViewVideoFileElement >> file: aFile [
-	tmpFile := FileLocator temp / UUID new asString.
+	tmpFile := FileLocator temp / (UUID new asString , '.html').
 	tmpFile
 		writeStreamDo: [ :s | 
 			s
@@ -19,16 +19,16 @@ GtProtoWebViewVideoFileElement >> file: aFile [
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 </head>
-<body>
+<body style="margin: 0;">
     <div style="display: flex; justify-content: center; align-items: center; height: 100vh;">
-        <video id="myVideo" src="file://' , aFile pathString
+        <video id="myVideo" src="' , aFile asUrl asString
 						, '" style="max-width: 90%; max-height: 90%;" controls></video>
     </div>
 </body>
 </html>
 ' ].
 
-	self url: 'file://' , tmpFile pathString.
+	self url: tmpFile asUrl asString.
 	
 	self finalizationRegistry add: self
 ]
